@@ -9,7 +9,7 @@
     <h3>Add Your To Do List Here</h3>
     <form id="myForm">
         <input id="myInput" type="text" placeholder="Enter Your Task">
-        <button type="sumbit">Add</button>
+        <button type="submit">Add</button>
     </form>
 
     <h3>To Do List</h3>
@@ -21,17 +21,17 @@
         var myInput = document.getElementById("myInput");
         var myItem = document.getElementById("myItem");
 
-        myForm.addEventListener("sumbit", function(event){
+        myForm.addEventListener("submit", function(event){
             event.preventDefault();
-            creatItem(myInput.value)
+            createItem(myInput.value)
         })
 
         <!-- create item -->
 
         function createItem(inputItems) {
-            var items = <li>${inputItems}
+            var items = `<li>${inputItems}
                 <button onclick="deleteElement(this)">Delete</button>
-                </li>
+                </li>`;
 
                 myItem.insertAdjacentHTML("beforeend", items);
                 myInput.value = "";
@@ -42,7 +42,7 @@
         function deleteElement(ElementToDelete) {
             ElementToDelete.parentElement.remove();
         }
-        
+
     </script>
 </body>
 </html>
